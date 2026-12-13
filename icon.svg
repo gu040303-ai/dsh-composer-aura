@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="panel" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2C3652"/>
+      <stop offset="1" stop-color="#161B29"/>
+    </linearGradient>
+    <linearGradient id="arc" x1="14" y1="10" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8FB6FF"/>
+      <stop offset="0.55" stop-color="#4D86F7"/>
+      <stop offset="1" stop-color="#2F63D8"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="17" fill="url(#panel)"/>
+  <rect x="3.75" y="3.75" width="56.5" height="56.5" rx="16.25" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1.5"/>
+  <circle cx="32" cy="33" r="22" fill="#3B74F0" fill-opacity="0.16"/>
+  <path d="M14 24C16 15 23 10 32 10" stroke="url(#arc)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M50 42C48 50 41 55 32 55" stroke="url(#arc)" stroke-width="3" stroke-linecap="round" stroke-opacity="0.85"/>
+  <rect x="17" y="23" width="30" height="19" rx="8" stroke="#A8C4FF" stroke-opacity="0.35" stroke-width="1.4"/>
+  <rect x="17.5" y="46" width="17" height="2.5" rx="1.25" fill="#4D86F7"/>
+</svg>
+

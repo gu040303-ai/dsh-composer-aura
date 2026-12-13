@@ -1,0 +1,8 @@
+{
+  "meta": {
+    "title": "Composer aura",
+    "description": "A soft glow around the message composer that shows when the agent is running, waiting for you, finished or failed, and a thin bottom line that tracks context pressure. Purely visual: no layout change and nothing to configure.",
+    "detail": "docs/DETAIL.md"
+  }
+}
+

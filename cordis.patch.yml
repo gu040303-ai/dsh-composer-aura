@@ -1,0 +1,5 @@
+- insert:
+    - id: composer-aura
+      name: dsh-composer-aura
+      config: {}
+
