@@ -16,9 +16,11 @@ const zh = {
   'enhance.failed': '改写未完成',
   'enhance.applied': '已写回',
   'enhance.review': '待确认',
+  'enhance.chars': '字',
   'enhance.missing': '改写可能漏掉这些原文内容',
   'enhance.apply': '采用',
   'enhance.undo': '撤销',
+  'enhance.undone': '已撤销',
   'enhance.close': '关闭',
 } as const
 
@@ -35,9 +37,11 @@ const en: Record<keyof typeof zh, string> = {
   'enhance.failed': 'Rewrite failed',
   'enhance.applied': 'Written back',
   'enhance.review': 'Needs review',
+  'enhance.chars': 'chars',
   'enhance.missing': 'The rewrite may have dropped',
   'enhance.apply': 'Use it',
   'enhance.undo': 'Undo',
+  'enhance.undone': 'Undone',
   'enhance.close': 'Close',
 }
 

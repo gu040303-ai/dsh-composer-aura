@@ -24,16 +24,17 @@ export function EnhancePanel(props: { t(key: AuraKey): string }) {
 
   const seconds = (view.ms / 1000).toFixed(1)
   const held = !view.applied && view.missing.length > 0
+  const undone = !view.applied && view.undo === null && view.missing.length === 0
 
   return (
     <div className="dsh-aura-panel" data-kind="done" role="status">
       <div className="dsh-aura-panel-head">
         <span className="dsh-aura-panel-title">{t('enhance.title')}</span>
         <span className="dsh-aura-panel-meta">
-          {held ? t('enhance.review') : t('enhance.applied')} · {seconds}s · {view.chars}
+          {undone ? t('enhance.undone') : held ? t('enhance.review') : t('enhance.applied')} · {seconds}s · {view.chars} {t('enhance.chars')}
         </span>
       </div>
-      <div className="dsh-aura-panel-body">{view.result}</div>
+      {held ? <div className="dsh-aura-panel-body">{view.result}</div> : null}
       {held ? (
         <p className="dsh-aura-panel-note">
           {t('enhance.missing')}：{view.missing.join('、')}
@@ -42,9 +43,10 @@ export function EnhancePanel(props: { t(key: AuraKey): string }) {
       <div className="dsh-aura-panel-actions">
         {held ? (
           <button type="button" className="dsh-aura-btn dsh-aura-btn-primary" onClick={() => view.apply?.()}>{t('enhance.apply')}</button>
-        ) : (
+        ) : null}
+        {view.undo !== null ? (
           <button type="button" className="dsh-aura-btn" onClick={() => view.undo?.()}>{t('enhance.undo')}</button>
-        )}
+        ) : null}
         <button type="button" className="dsh-aura-btn" onClick={resetEnhanceView}>{t('enhance.close')}</button>
       </div>
     </div>

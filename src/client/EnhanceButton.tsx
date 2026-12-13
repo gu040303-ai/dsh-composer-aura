@@ -58,7 +58,10 @@ export function EnhanceButton(props: EnhanceButtonProps) {
           missing,
           applied: !keepReviewed,
           apply: keepReviewed ? () => { write(result.text); setEnhanceView({ applied: true, apply: null, undo: () => actions.setDraft(text) }) } : null,
-          undo: keepReviewed ? null : () => actions.setDraft(text),
+          undo: keepReviewed ? null : () => {
+            actions.setDraft(text)
+            setEnhanceView({ applied: false, undo: null, apply: null })
+          },
         })
         if (!keepReviewed) write(result.text)
       })

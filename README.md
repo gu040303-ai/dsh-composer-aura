@@ -30,6 +30,8 @@
 3. 如果检出草稿里的链接、路径、数字在改写后**丢了**，不会自动覆盖——面板转为「待确认」，你点「采用」才写回；
 4. 取消、超时或模型失败时草稿一个字都不动，面板只说明原因。
 
+![深色主题下的灵光面板：已写回 · 用时 · 字数 · 撤销 / 关闭](docs/preview-spark-dark.png)
+
 它只在你点按钮时工作：草稿不落盘、不发后台请求；改写走宿主侧 RPC（`composerAura/enhance`），鉴权与配额沿用当前会话的模型配置。
 
 ## 设计约束
@@ -68,7 +70,7 @@ npm install
 npm run check   # 类型检查 + 单元测试 + 构建
 ```
 
-结构：`src/index.ts` 是宿主半侧（Typert Remote + `ctx.llm.stream`），`src/client/` 是客户端半侧（光环、星光按钮、结果面板）。客户端入口会编译成 Harness 模块加载器的闭包工厂（`lib/client.js`），React 与框架包保持 external。
+结构：`src/index.ts` 是宿主半侧（Typert Remote + `ctx.llm.stream`），`src/client/` 是客户端半侧（光环、星光按钮、结果面板）。客户端入口会编译成 Harness 模块加载器的闭包工厂（`lib/client.js`），React 与框架包保持 external。`lib/` 是随仓库提交的构建产物，所以从仓库目录直接安装即可，不要求先在本机构建。
 
 想直接看某个状态，可以在页面控制台打：
 
