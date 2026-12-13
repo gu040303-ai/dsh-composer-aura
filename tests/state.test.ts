@@ -29,6 +29,13 @@ test('resolvePhase ranks waiting above running and demo above everything', () =>
   assert.equal(resolvePhase({ status: { running: true }, flash: 'done' }), 'running')
 })
 
+test('an in-flight rewrite outranks running but yields to a pending prompt', () => {
+  assert.equal(resolvePhase({ status: { running: true }, enhancing: true }), 'enhancing')
+  assert.equal(resolvePhase({ status: { running: false }, enhancing: true }), 'enhancing')
+  assert.equal(resolvePhase({ status: { running: true, pendingInteraction: {} }, enhancing: true }), 'waiting')
+  assert.equal(resolvePhase({ status: { running: true }, enhancing: false }), 'running')
+})
+
 test('completionPhase reports failure only when the status says so', () => {
   assert.equal(completionPhase({ completionFailed: true }), 'failed')
   assert.equal(completionPhase({ completionFailed: false }), 'done')

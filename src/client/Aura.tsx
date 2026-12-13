@@ -3,6 +3,8 @@ import type { PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots
 import type { SessionStatusSnapshot } from '@deepseek-ai/dsh-client-ui-session-status/client'
 import type { AuraKey } from './locale.ts'
 import { NAMESPACE } from './locale.ts'
+import { EnhancePanel } from './EnhancePanel.tsx'
+import { useEnhanceView } from './store.ts'
 import {
   completionPhase,
   contextPercent,
@@ -25,6 +27,7 @@ const LABEL_KEY: Record<AuraPhase, AuraKey> = {
   waiting: 'aura.waiting',
   done: 'aura.done',
   failed: 'aura.failed',
+  enhancing: 'aura.enhancing',
 }
 
 /**
@@ -43,8 +46,9 @@ function AuraLayer(props: AuraProps) {
   const pressure = props.useProjection('contextPressure') as ContextPressureLike | undefined
   const demo = useDemoPhase()
   const flash = useCompletionFlash(status?.running === true, status)
+  const enhancing = useEnhanceView().phase === 'running'
 
-  const phase = resolvePhase({ status, demo, flash })
+  const phase = resolvePhase({ status, demo, flash, enhancing })
   const percent = contextPercent(pressure)
   const tone = pressureTone(percent)
   const { ref: auraRef, height } = useComposerGeometry()
@@ -73,6 +77,7 @@ function AuraLayer(props: AuraProps) {
       <div className="dsh-aura-pressure-clip">
         <div className="dsh-aura-pressure" />
       </div>
+      <EnhancePanel t={t} />
       <span className="dsh-aura-sr">{label}</span>
     </div>
   )

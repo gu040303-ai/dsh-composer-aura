@@ -1,7 +1,7 @@
 {
   "name": "dsh-composer-aura",
-  "version": "0.1.0",
-  "description": "A soft ambient aura around the DeepSeek Harness composer that shows when the agent is working, waiting, finished or failing, plus live context pressure.",
+  "version": "0.2.0",
+  "description": "An ambient aura around the DeepSeek Harness composer that shows agent state and context pressure, plus one-tap spark rewrite of the draft.",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -15,7 +15,9 @@
     "deepseek-harness",
     "composer",
     "ambient-ui",
-    "motion"
+    "motion",
+    "prompt",
+    "rewrite"
   ],
   "exports": {
     ".": "./lib/index.js",
@@ -44,8 +46,10 @@
       "platform": "web",
       "immediately": true,
       "inject": [
+        "@deepseek-ai/dsh-api-gateway",
         "@deepseek-ai/dsh-client-ui-conversation",
         "@deepseek-ai/dsh-client-ui-session-status",
+        "@deepseek-ai/dsh-client-ui-model-selection",
         "@deepseek-ai/dsh-client-locale",
         "@deepseek-ai/dsh-token-meter"
       ]
@@ -67,6 +71,7 @@
     "@deepseek-ai/dsh-client-ui-conversation": "0.3.0-rc.1",
     "@deepseek-ai/dsh-client-ui-renderer": "0.3.0-rc.1",
     "@deepseek-ai/dsh-client-ui-session": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-model-selection": "0.3.0-rc.1",
     "@deepseek-ai/dsh-client-ui-session-status": "0.3.0-rc.1",
     "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.1",
     "@deepseek-ai/dsh-token-meter": "0.3.0-rc.1",

@@ -1,5 +1,5 @@
 /** A phase the composer aura can display, ordered from most to least urgent. */
-export type AuraPhase = 'idle' | 'running' | 'waiting' | 'done' | 'failed'
+export type AuraPhase = 'idle' | 'running' | 'waiting' | 'done' | 'failed' | 'enhancing'
 
 /** Context-pressure severity; `normal` covers everything below the warn threshold. */
 export type PressureTone = 'normal' | 'warn' | 'error'
@@ -38,6 +38,7 @@ const DEMO_VALUES: Readonly<Record<string, AuraPhase>> = {
   waiting: 'waiting',
   done: 'done',
   failed: 'failed',
+  enhancing: 'enhancing',
 }
 
 /** Map the `data-aura-demo` override on `<html>` to a phase, or null when unset. */
@@ -56,15 +57,18 @@ export interface PhaseInput {
   readonly status?: SessionStatusLike | null
   readonly demo?: AuraPhase | null
   readonly flash?: 'done' | 'failed' | null
+  /** True while a draft rewrite is in flight; outranks a running agent. */
+  readonly enhancing?: boolean
 }
 
 /**
  * Priority: demo override, waiting for input, running, completion flash, idle.
  * Waiting outranks running because an interaction request pauses the run.
  */
-export function resolvePhase({ status, demo, flash }: PhaseInput): AuraPhase {
+export function resolvePhase({ status, demo, flash, enhancing }: PhaseInput): AuraPhase {
   if (demo) return demo
   if (status && status.pendingInteraction != null) return 'waiting'
+  if (enhancing === true) return 'enhancing'
   if (status && status.running === true) return 'running'
   if (flash) return flash
   return 'idle'
